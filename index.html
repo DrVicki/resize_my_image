@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Resizer & Background Remover</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-image"></i> Image Resizer & Background Remover</h1>
+            <p>Resize images, remove backgrounds, and save with ease</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drop your image here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="controls-section" id="controlsSection" style="display: none;">
+                <div class="control-group">
+                    <h3>Resize Options</h3>
+                    <div class="resize-controls">
+                        <div class="input-group">
+                            <label for="width">Width (px):</label>
+                            <input type="number" id="width" placeholder="Auto">
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Height (px):</label>
+                            <input type="number" id="height" placeholder="Auto">
+                        </div>
+                        <div class="input-group">
+                            <label for="maintainAspectRatio">
+                                <input type="checkbox" id="maintainAspectRatio" checked>
+                                Maintain Aspect Ratio
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Background Options</h3>
+                    <div class="background-controls">
+                        <button id="removeBackground" class="btn btn-primary">
+                            <i class="fas fa-cut"></i> Remove Background
+                        </button>
+                        <div class="input-group">
+                            <label for="backgroundColor">Background Color:</label>
+                            <input type="color" id="backgroundColor" value="#ffffff">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Actions</h3>
+                    <div class="action-buttons">
+                        <button id="processImage" class="btn btn-success">
+                            <i class="fas fa-magic"></i> Process Image
+                        </button>
+                        <button id="downloadImage" class="btn btn-secondary" disabled>
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button id="resetImage" class="btn btn-danger">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-container">
+                    <h3>Original Image</h3>
+                    <div class="image-container">
+                        <canvas id="originalCanvas"></canvas>
+                    </div>
+                </div>
+                <div class="preview-container">
+                    <h3>Processed Image</h3>
+                    <div class="image-container">
+                        <canvas id="processedCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="loading-content">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p id="loadingText">Processing image...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
